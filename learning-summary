@@ -36,3 +36,34 @@ trivy generate report using html template
 use format template , template "@templatefile" use @ to give template path. or else it will not generate template.
 
 trivy image --scanners vuln --format template --template "@html.tpl" -o sdjfs.html  --skip-dirs /usr/local/lib/python3.12/site-packages/pip/_vendor   trivy-tes:latest
+
+-------------------------------------------------------------------------------------------------------------------------------------
+There is no pre-installed trivy.yaml anywhere on disk. Trivy ships with hardcoded defaults — the config file only exists if you create it.
+
+# Generate a template from all defaults
+trivy --config trivy.yaml image --help   # no, this won't work
+
+# Actually, just create it yourself:
+mkdir -p ~/agentic_course
+touch ~/agentic_course/trivy.yaml
+
+Then fill it in (even a minimal version):
+
+# ~/agentic_course/trivy.yaml
+vulnerability:
+  type:
+    - library
+  severity:
+    - CRITICAL
+    - HIGH
+  ignore-unfixed: true
+
+exit-code: 1
+
+Now any trivy image or trivy fs run from that directory picks it up automatically:
+
+cd ~/agentic_course
+trivy image trivy-tes:latest   # uses ./trivy.yaml automatically
+
+No flag, no env var — just the file sitting in your working directory.
+-------------------------------------------------------------------------------------------
