@@ -25,4 +25,14 @@ docker export <container> -o name.tar | this will create snapshot of running con
 docker import <tar> <image name> | this will create image from tar .
 to upgrade the package use package==version number
 --------------------------------
+to fix prebuilt image , pull that image , write new docker file with base image as that image 
+then update the package from it and ya push the image. 
+---------------------------------
+to get rid of sbom that is vendor managed
+trivy image --scanners vuln --pkg-types library   --skip-dirs /usr/local/lib/python3.12/site-packages/pip/_vendor   trivy-tes:latest
 
+----------------------------------------
+trivy generate report using html template 
+use format template , template "@templatefile" use @ to give template path. or else it will not generate template.
+
+trivy image --scanners vuln --format template --template "@html.tpl" -o sdjfs.html  --skip-dirs /usr/local/lib/python3.12/site-packages/pip/_vendor   trivy-tes:latest
