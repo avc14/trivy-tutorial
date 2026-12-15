@@ -79,3 +79,9 @@ trivy image --format cyclonedx -o sbom.json
 trivy rootfs --cache-dir /home/amol/.cache/trivy --offline-scan --skip-db-update --scanners vuln --pkg-types os /
 this will use cached vd, --offline-scan is for java to not call maven central to resolve dependencies. --skip-db-update it will not download db on every run
 
+------------------------
+trivy can run in server client mode. there will be server running trivy server daemon. client will connect to it send the request and get the result.
+trivy server ,
+at client side use --server  http://<ip>:<port> of server.
+trivy rootfs --cache-dir /home/amol/.cache/trivy --offline-scan --skip-db-update --scanners vuln --pkg-types os --server http://localhost:4954 
+---------------------------------------------
