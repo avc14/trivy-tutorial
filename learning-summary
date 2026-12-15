@@ -67,3 +67,15 @@ trivy image trivy-tes:latest   # uses ./trivy.yaml automatically
 
 No flag, no env var — just the file sitting in your working directory.
 -------------------------------------------------------------------------------------------
+
+sbom generation
+Every version that is getting build and deployed needs its own sbom. It needs to be generated everytime.
+sbom contains the ingredients of software.
+Two formats are there cyclonedx,spdx. One is from owasp and other is from linux foundation.
+spdx is more license focused and cyclonedx is security focused it shows what vulnerabilities dependents.
+trivy image --format cyclonedx -o sbom.json 
+
+-------------------------------------------------------------------------
+trivy rootfs --cache-dir /home/amol/.cache/trivy --offline-scan --skip-db-update --scanners vuln --pkg-types os /
+this will use cached vd, --offline-scan is for java to not call maven central to resolve dependencies. --skip-db-update it will not download db on every run
+
